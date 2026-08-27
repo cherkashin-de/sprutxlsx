@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>sprutxlsx</groupId>
+    <artifactId>sprutxlsx</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <name>sprutXlsx</name>
+    <description>Annotation-based Excel workbook constructor</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>21</maven.compiler.release>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>5.5.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.4</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <executions>
+                    <execution>
+                        <id>default-compile</id>
+                        <configuration>
+                            <!-- Иначе javac читает SPI процессора до компиляции самого WorkbookProcessor. -->
+                            <proc>none</proc>
+                            <excludes>
+                                <exclude>sprutxlsx/Main.java</exclude>
+                                <exclude>sprutxlsx/report/**</exclude>
+                            </excludes>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>compile-demo</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <includes>
+                                <include>sprutxlsx/Main.java</include>
+                                <include>sprutxlsx/report/**</include>
+                            </includes>
+                            <generatedSourcesDirectory>${project.build.directory}/generated-sources/annotations</generatedSourcesDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+                <configuration>
+                    <excludes>
+                        <exclude>sprutxlsx/Main.class</exclude>
+                        <exclude>sprutxlsx/Main$*.class</exclude>
+                        <exclude>sprutxlsx/report/ReportFsaExcel.class</exclude>
+                        <exclude>sprutxlsx/report/ReportFsa.class</exclude>
+                        <exclude>sprutxlsx/report/ReportFsa$*.class</exclude>
+                        <exclude>sprutxlsx/report/SalesBookExcel.class</exclude>
+                        <exclude>sprutxlsx/report/SalesBook.class</exclude>
+                        <exclude>sprutxlsx/report/SalesBook$*.class</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
